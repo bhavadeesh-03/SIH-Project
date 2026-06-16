@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Future Fit</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'linkedin-blue': '#0A66C2',
+                        'linkedin-bg': '#F3F2EF',
+                        'linkedin-text-secondary': 'rgba(0, 0, 0, 0.6)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styles for the toggle switch */
+        input:checked ~ .dot {
+            transform: translateX(100%);
+            background-color: #0A66C2;
+        }
+        input:checked ~ .block {
+             background-color: #93c5fd;
+        }
+    </style>
+</head>
+<body class="bg-linkedin-bg font-sans">
+
+    <!-- Header / Navbar -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="flex items-center justify-between h-14">
+                <!-- Left Section: Logo and Title -->
+                <div class="flex items-center space-x-2">
+                    <a href="#" class="flex items-center space-x-2">
+                        <svg class="h-10 w-10 text-gray-800" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 12v1c0 1.1.9 2 2 2v4.93zm2 0V15c0-1.1.9-2 2-2v-1l4.79-1.21c.13.58.21 1.17.21 1.79 0 4.08-3.05 7.44-7 7.93zM12 4c1.09 0 2.09.24 3 .65V7c0 .55-.45 1-1 1h-4c-.55 0-1-.45-1-1V4.65c.91-.41 1.91-.65 3-.65z"/>
+                        </svg>
+                        <span class="font-bold text-lg hidden sm:block">Future Fit Navigator</span>
+                    </a>
+                </div>
+                <!-- Right Section: Admin Info & Logout -->
+                <div class="flex items-center space-x-4">
+                     <p class="font-semibold text-gray-700 hidden sm:block">Admin Panel</p>
+                     <a href="login.html" class="bg-red-500 text-white font-bold py-2 px-4 rounded-lg hover:bg-red-600 transition duration-300 text-sm">Logout</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto mt-6 px-4 lg:px-8 pb-8">
+        <h1 class="text-3xl font-bold text-gray-800 mb-6">Admin Dashboard</h1>
+
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <!-- Stat Card 1 -->
+            <div class="bg-white rounded-lg shadow-sm p-6 flex items-center space-x-4">
+                <div class="bg-blue-100 p-3 rounded-full">
+                    <svg class="h-8 w-8 text-linkedin-blue" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                </div>
+                <div>
+                    <p class="text-3xl font-bold text-gray-800">8</p>
+                    <p class="text-sm font-semibold text-linkedin-text-secondary">Total Internships</p>
+                </div>
+            </div>
+            <!-- Stat Card 2 -->
+            <div class="bg-white rounded-lg shadow-sm p-6 flex items-center space-x-4">
+                <div class="bg-green-100 p-3 rounded-full">
+                     <svg class="h-8 w-8 text-green-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                </div>
+                <div>
+                    <p class="text-3xl font-bold text-gray-800">125</p>
+                    <p class="text-sm font-semibold text-linkedin-text-secondary">Total Applications</p>
+                </div>
+            </div>
+            <!-- Stat Card 3 -->
+            <div class="bg-white rounded-lg shadow-sm p-6 flex items-center space-x-4">
+                <div class="bg-yellow-100 p-3 rounded-full">
+                    <svg class="h-8 w-8 text-yellow-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                </div>
+                <div>
+                    <p class="text-3xl font-bold text-gray-800">42</p>
+                    <p class="text-sm font-semibold text-linkedin-text-secondary">Registered Students</p>
+                </div>
+            </div>
+             <!-- Stat Card 4 -->
+            <div class="bg-white rounded-lg shadow-sm p-6 flex items-center space-x-4">
+                <div class="bg-indigo-100 p-3 rounded-full">
+                   <svg class="h-8 w-8 text-indigo-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                    </svg>
+                </div>
+                <div>
+                    <p class="text-3xl font-bold text-gray-800">6</p>
+                    <p class="text-sm font-semibold text-linkedin-text-secondary">Companies</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Left Column: Manage & Applications -->
+            <div class="lg:col-span-2 space-y-8">
+                <!-- Manage Internships Section -->
+                <div class="bg-white rounded-lg shadow-sm">
+                     <div class="p-4 border-b flex justify-between items-center">
+                        <h2 class="text-xl font-bold text-gray-800">Manage Internships</h2>
+                        <button class="bg-linkedin-blue text-white font-bold py-2 px-4 rounded-lg hover:bg-blue-700 transition duration-300 text-sm">Post New Internship</button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left text-gray-500">
+                             <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3">Internship Title</th>
+                                    <th scope="col" class="px-6 py-3">Company</th>
+                                    <th scope="col" class="px-6 py-3">Applications</th>
+                                    <th scope="col" class="px-6 py-3">Status</th>
+                                    <th scope="col" class="px-6 py-3">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="bg-white border-b hover:bg-gray-50"><th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">Frontend Developer Intern</th><td class="px-6 py-4">Innovate Inc.</td><td class="px-6 py-4 font-semibold">25</td><td class="px-6 py-4"><span class="bg-green-100 text-green-800 text-xs font-medium mr-2 px-2.5 py-0.5 rounded-full">Open</span></td><td class="px-6 py-4 space-x-2"><a href="#" class="font-medium text-linkedin-blue hover:underline">Edit</a><a href="#" class="font-medium text-red-600 hover:underline">Delete</a></td></tr>
+                                <tr class="bg-white border-b hover:bg-gray-50"><th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">Data Science Intern</th><td class="px-6 py-4">Analytics AI</td><td class="px-6 py-4 font-semibold">40</td><td class="px-6 py-4"><span class="bg-green-100 text-green-800 text-xs font-medium mr-2 px-2.5 py-0.5 rounded-full">Open</span></td><td class="px-6 py-4 space-x-2"><a href="#" class="font-medium text-linkedin-blue hover:underline">Edit</a><a href="#" class="font-medium text-red-600 hover:underline">Delete</a></td></tr>
+                                <tr class="bg-white border-b hover:bg-gray-50"><th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">Digital Marketing Intern</th><td class="px-6 py-4">Creative Solutions</td><td class="px-6 py-4 font-semibold">18</td><td class="px-6 py-4"><span class="bg-red-100 text-red-800 text-xs font-medium mr-2 px-2.5 py-0.5 rounded-full">Closed</span></td><td class="px-6 py-4 space-x-2"><a href="#" class="font-medium text-linkedin-blue hover:underline">Edit</a><a href="#" class="font-medium text-red-600 hover:underline">Delete</a></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Recent Student Applications -->
+                <div class="bg-white rounded-lg shadow-sm">
+                    <div class="p-4 border-b">
+                        <h2 class="text-xl font-bold text-gray-800">Recent Student Applications</h2>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left text-gray-500" id="applicationsTable">
+                            <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3">Name</th>
+                                    <th scope="col" class="px-6 py-3">Age</th>
+                                    <th scope="col" class="px-6 py-3">CGPA</th>
+                                    <th scope="col" class="px-6 py-3">ATS Score</th>
+                                    <th scope="col" class="px-6 py-3">Skills</th>
+                                    <th scope="col" class="px-6 py-3">Certs</th>
+                                    <th scope="col" class="px-6 py-3">View</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Application Rows will be populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Column: AI Bot -->
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">AI Auto-Poster Bot</h2>
+                    <p class="text-sm text-linkedin-text-secondary mb-4">Automatically find and post relevant internships from top job portals.</p>
+                    
+                    <div class="flex items-center space-x-2 mb-6">
+                         <span class="relative flex h-3 w-3">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+                        </span>
+                        <p class="text-sm font-semibold text-green-700">Active - Last run: 12 minutes ago</p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <p class="font-semibold text-gray-700">Active Sources:</p>
+                        <!-- LinkedIn Toggle -->
+                        <label for="linkedin-toggle" class="flex items-center justify-between cursor-pointer">
+                            <span class="text-lg font-medium text-gray-900">LinkedIn</span>
+                            <div class="relative">
+                                <input type="checkbox" id="linkedin-toggle" class="sr-only" checked>
+                                <div class="block bg-gray-200 w-14 h-8 rounded-full"></div>
+                                <div class="dot absolute left-1 top-1 bg-white w-6 h-6 rounded-full transition"></div>
+                            </div>
+                        </label>
+                         <!-- Naukri Toggle -->
+                        <label for="naukri-toggle" class="flex items-center justify-between cursor-pointer">
+                            <span class="text-lg font-medium text-gray-900">Naukri.com</span>
+                            <div class="relative">
+                                <input type="checkbox" id="naukri-toggle" class="sr-only" checked>
+                                <div class="block bg-gray-200 w-14 h-8 rounded-full"></div>
+                                <div class="dot absolute left-1 top-1 bg-white w-6 h-6 rounded-full transition"></div>
+                            </div>
+                        </label>
+                         <!-- Internshala Toggle -->
+                        <label for="internshala-toggle" class="flex items-center justify-between cursor-pointer">
+                            <span class="text-lg font-medium text-gray-900">Internshala</span>
+                            <div class="relative">
+                                <input type="checkbox" id="internshala-toggle" class="sr-only">
+                                <div class="block bg-gray-200 w-14 h-8 rounded-full"></div>
+                                <div class="dot absolute left-1 top-1 bg-white w-6 h-6 rounded-full transition"></div>
+                            </div>
+                        </label>
+                    </div>
+
+                    <button class="mt-6 w-full bg-gray-700 text-white font-bold py-2 px-4 rounded-lg hover:bg-gray-800 transition duration-300 text-sm">Run Bot Now</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Student Profile Modal -->
+    <div id="profileModal" class="fixed inset-0 bg-black bg-opacity-60 hidden items-start justify-center p-4 z-50 overflow-y-auto pt-10">
+        <div class="bg-linkedin-bg rounded-lg shadow-xl w-full max-w-5xl max-h-full overflow-y-auto relative my-8">
+             <button id="closeProfileModalBtn" class="absolute top-3 right-4 text-gray-500 hover:text-gray-800 text-4xl leading-none">&times;</button>
+             <div class="p-4 sm:p-6 lg:p-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Left Column: Profile Summary -->
+                    <div class="md:col-span-1 space-y-6">
+                        <div class="bg-white rounded-lg shadow-sm p-6 text-center">
+                            <img id="modalStudentImage" src="https://placehold.co/128x128/E0E0E0/333?text=S" alt="Profile Picture" class="w-32 h-32 rounded-full mx-auto mb-4 border-4 border-white shadow-md">
+                            <h1 id="modalStudentName" class="text-2xl font-bold text-gray-800">Student Name</h1>
+                            <p class="text-linkedin-text-secondary mt-1">B.Tech, Computer Science</p>
+                        </div>
+                         <div class="bg-white rounded-lg shadow-sm p-6">
+                            <h2 class="text-lg font-bold text-gray-800 mb-3">Key Details</h2>
+                            <div class="space-y-3 text-sm">
+                                <div class="flex justify-between"><span>Age:</span><span id="modalStudentAge" class="font-semibold"></span></div>
+                                <div class="flex justify-between"><span>CGPA:</span><span id="modalStudentCGPA" class="font-semibold"></span></div>
+                                <div class="flex justify-between"><span>ATS Score:</span><span id="modalStudentATS" class="font-semibold"></span></div>
+                                <div class="flex justify-between"><span>Certifications:</span><span id="modalStudentCerts" class="font-semibold"></span></div>
+                            </div>
+                         </div>
+                    </div>
+                    <!-- Right Column: Resume -->
+                    <div class="md:col-span-2">
+                         <div class="bg-white rounded-lg shadow-sm h-full">
+                              <h2 class="text-lg font-bold text-gray-800 p-4 border-b">Uploaded Resume</h2>
+                              <div id="modalResumeContent" class="p-6 text-sm text-gray-700 overflow-y-auto h-[600px] bg-gray-50 rounded-b-lg whitespace-pre-wrap font-mono">
+                                <!-- Resume text will be injected here -->
+                              </div>
+                         </div>
+                    </div>
+                </div>
+             </div>
+        </div>
+    </div>
+
+    <script>
+        // --- MOCK DATA ---
+        const studentApplications = [
+            { id: 1, name: 'Rohan Kumar', age: 21, cgpa: 8.5, atsScore: 92, skills: ['Python', 'SQL', 'Machine Learning'], certs: 3, resumeText: `Rohan Kumar\nB.Tech Computer Science\n\n--- Experience ---\nAI Intern at TechCorp (Summer 2024)\n- Developed a recommendation engine using Python and Scikit-learn.\n- Increased user engagement by 15%.\n\n--- Skills ---\n- Python, SQL, Java\n- Machine Learning, Data Analysis\n- Git, Docker` },
+            { id: 2, name: 'Anjali Singh', age: 22, cgpa: 9.1, atsScore: 88, skills: ['React', 'JavaScript', 'Node.js'], certs: 5, resumeText: `Anjali Singh\nB.Tech Information Technology\n\n--- Projects ---\nE-commerce Website (MERN Stack)\n- Built a full-stack web application with React, Node.js, and MongoDB.\n- Implemented user authentication and payment gateway integration.\n\n--- Skills ---\n- JavaScript, HTML, CSS\n- React, Node.js, Express\n- REST APIs, GraphQL` },
+            { id: 3, name: 'Vikram Reddy', age: 21, cgpa: 7.8, atsScore: 75, skills: ['Marketing', 'SEO', 'Content Writing'], certs: 1, resumeText: `Vikram Reddy\nBBA Marketing\n\n--- Internships ---\nDigital Marketing Intern at Creative Solutions\n- Managed social media campaigns across multiple platforms.\n- Wrote SEO-optimized blog posts that ranked on the first page of Google.\n\n--- Skills ---\n- SEO, SEM, Social Media Marketing\n- Content Strategy, Copywriting\n- Google Analytics` },
+        ];
+
+        // --- DOM ELEMENTS ---
+        const applicationsTableBody = document.querySelector('#applicationsTable tbody');
+        const profileModal = document.getElementById('profileModal');
+        const closeProfileModalBtn = document.getElementById('closeProfileModalBtn');
+
+        // --- MODAL POPULATION ELEMENTS ---
+        const modalStudentName = document.getElementById('modalStudentName');
+        const modalStudentAge = document.getElementById('modalStudentAge');
+        const modalStudentCGPA = document.getElementById('modalStudentCGPA');
+        const modalStudentATS = document.getElementById('modalStudentATS');
+        const modalStudentCerts = document.getElementById('modalStudentCerts');
+        const modalResumeContent = document.getElementById('modalResumeContent');
+        
+        // --- FUNCTIONS ---
+        function populateApplicationsTable() {
+            applicationsTableBody.innerHTML = ''; // Clear existing rows
+            studentApplications.forEach(app => {
+                const row = document.createElement('tr');
+                row.className = 'bg-white border-b hover:bg-gray-50';
+                row.innerHTML = `
+                    <td class="px-6 py-4 font-medium text-gray-900">${app.name}</td>
+                    <td class="px-6 py-4">${app.age}</td>
+                    <td class="px-6 py-4">${app.cgpa}</td>
+                    <td class="px-6 py-4 font-semibold ${app.atsScore >= 85 ? 'text-green-600' : 'text-yellow-600'}">${app.atsScore}%</td>
+                    <td class="px-6 py-4">${app.skills.map(s => `<span class="bg-blue-100 text-blue-800 text-xs font-semibold mr-1 px-2 py-0.5 rounded-full">${s}</span>`).join('')}</td>
+                    <td class="px-6 py-4">${app.certs}</td>
+                    <td class="px-6 py-4"><a href="#" class="font-medium text-linkedin-blue hover:underline view-profile-btn" data-id="${app.id}">View Profile</a></td>
+                `;
+                applicationsTableBody.appendChild(row);
+            });
+        }
+
+        function openProfileModal(studentId) {
+            const student = studentApplications.find(s => s.id === parseInt(studentId));
+            if (!student) return;
+
+            modalStudentName.textContent = student.name;
+            modalStudentAge.textContent = student.age;
+            modalStudentCGPA.textContent = student.cgpa;
+            modalStudentATS.textContent = `${student.atsScore}%`;
+            modalStudentCerts.textContent = student.certs;
+            modalResumeContent.textContent = student.resumeText;
+            
+            profileModal.classList.remove('hidden');
+            profileModal.classList.add('flex');
+        }
+
+        function closeProfileModal() {
+            profileModal.classList.add('hidden');
+            profileModal.classList.remove('flex');
+        }
+
+        // --- EVENT LISTENERS ---
+        document.addEventListener('DOMContentLoaded', populateApplicationsTable);
+
+        applicationsTableBody.addEventListener('click', (e) => {
+            if (e.target.classList.contains('view-profile-btn')) {
+                e.preventDefault();
+                const studentId = e.target.dataset.id;
+                openProfileModal(studentId);
+            }
+        });
+
+        closeProfileModalBtn.addEventListener('click', closeProfileModal);
+        profileModal.addEventListener('click', (e) => {
+            if (e.target === profileModal) {
+                closeProfileModal();
+            }
+        });
+
+    </script>
+</body>
+</html>
+
